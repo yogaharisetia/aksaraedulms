@@ -1,69 +1,105 @@
-/* css/theme.css */
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap');
+/* css/theme.css — Modern EdTech SaaS Theme */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg-ivory: #FFFDF7;
-  --bg-sky-soft: #F0F8FF;
-  --accent-sky: #38BDF8;
-  --accent-sky-dark: #0284C7;
-  --accent-yellow: #FBBF24;
-  --accent-mint: #34D399;
-  --accent-mint-dark: #059669;
-  --accent-orange: #FB923C;
-  --accent-orange-dark: #EA580C;
-  --text-main: #1E293B;
+  --bg-canvas: #F8FAFC;
+  --surface-white: #FFFFFF;
+  --primary-navy: #1E3A8A;
+  --primary-blue: #2563EB;
+  --primary-blue-soft: #EFF6FF;
+  --border-subtle: #E2E8F0;
+  --text-main: #0F172A;
   --text-muted: #64748B;
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
-  background-color: var(--bg-ivory);
-  background-image: radial-gradient(#BAE6FD 1px, transparent 1px);
-  background-size: 24px 24px;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-canvas);
   color: var(--text-main);
-  font-size: 16px;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, .font-display {
-  font-family: 'Nunito', sans-serif;
-}
-
-.btn-kid {
+/* Kartu SaaS Bersih */
+.saas-card {
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
   border-radius: 1.25rem;
-  font-family: 'Nunito', sans-serif;
-  font-weight: 800;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.02);
+}
+
+/* Kartu KPI Utama Berwarna Biru Tua (Hero Stat Card) */
+.saas-card-hero {
+  background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+  color: #FFFFFF;
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.35);
+}
+
+/* Tombol Utama Modern */
+.btn-saas {
+  border-radius: 0.875rem;
+  font-weight: 700;
+  transition: all 0.15s ease;
   cursor: pointer;
 }
 
-.btn-kid:active {
-  transform: translateY(3px);
+.btn-saas:active {
+  transform: scale(0.98);
 }
 
-.btn-sky {
-  background-color: var(--accent-sky);
-  color: #ffffff;
-  box-shadow: 0 5px 0 var(--accent-sky-dark);
+.btn-primary {
+  background-color: #1D4ED8;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
 }
-.btn-sky:active { box-shadow: 0 2px 0 var(--accent-sky-dark); }
-
-.btn-orange {
-  background-color: var(--accent-orange);
-  color: #ffffff;
-  box-shadow: 0 5px 0 var(--accent-orange-dark);
+.btn-primary:hover {
+  background-color: #1E40AF;
 }
-.btn-orange:active { box-shadow: 0 2px 0 var(--accent-orange-dark); }
 
-.btn-mint {
-  background-color: var(--accent-mint);
-  color: #ffffff;
-  box-shadow: 0 5px 0 var(--accent-mint-dark);
+.btn-emerald {
+  background-color: #059669;
+  color: #FFFFFF;
 }
-.btn-mint:active { box-shadow: 0 2px 0 var(--accent-mint-dark); }
+.btn-emerald:hover {
+  background-color: #047857;
+}
 
-.card-kid {
-  background: #FFFFFF;
-  border: 2px solid #E0F2FE;
-  border-radius: 1.75rem;
-  box-shadow: 0 8px 20px -4px rgba(56, 189, 248, 0.12);
+/* Item Sidebar Desktop */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.sidebar-link:hover {
+  background-color: #F1F5F9;
+  color: #0F172A;
+}
+
+.sidebar-link.active {
+  background-color: #EFF6FF;
+  color: #1D4ED8;
+  font-weight: 700;
+}
+
+/* Scrollbar Halus */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
 }
