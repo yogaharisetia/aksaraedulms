@@ -1,0 +1,69 @@
+/* css/theme.css */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-ivory: #FFFDF7;
+  --bg-sky-soft: #F0F8FF;
+  --accent-sky: #38BDF8;
+  --accent-sky-dark: #0284C7;
+  --accent-yellow: #FBBF24;
+  --accent-mint: #34D399;
+  --accent-mint-dark: #059669;
+  --accent-orange: #FB923C;
+  --accent-orange-dark: #EA580C;
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-ivory);
+  background-image: radial-gradient(#BAE6FD 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-main);
+  font-size: 16px;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Nunito', sans-serif;
+}
+
+.btn-kid {
+  border-radius: 1.25rem;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  cursor: pointer;
+}
+
+.btn-kid:active {
+  transform: translateY(3px);
+}
+
+.btn-sky {
+  background-color: var(--accent-sky);
+  color: #ffffff;
+  box-shadow: 0 5px 0 var(--accent-sky-dark);
+}
+.btn-sky:active { box-shadow: 0 2px 0 var(--accent-sky-dark); }
+
+.btn-orange {
+  background-color: var(--accent-orange);
+  color: #ffffff;
+  box-shadow: 0 5px 0 var(--accent-orange-dark);
+}
+.btn-orange:active { box-shadow: 0 2px 0 var(--accent-orange-dark); }
+
+.btn-mint {
+  background-color: var(--accent-mint);
+  color: #ffffff;
+  box-shadow: 0 5px 0 var(--accent-mint-dark);
+}
+.btn-mint:active { box-shadow: 0 2px 0 var(--accent-mint-dark); }
+
+.card-kid {
+  background: #FFFFFF;
+  border: 2px solid #E0F2FE;
+  border-radius: 1.75rem;
+  box-shadow: 0 8px 20px -4px rgba(56, 189, 248, 0.12);
+}

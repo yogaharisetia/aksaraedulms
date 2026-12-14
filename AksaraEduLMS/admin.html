@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Guru & Admin — AksaraEduLMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body class="min-h-screen pb-12">
+
+  <header class="bg-white/90 backdrop-blur border-b-2 border-sky-100 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="w-11 h-11 rounded-2xl bg-purple-500 text-white flex items-center justify-center text-2xl shadow">👩‍🏫</span>
+        <div>
+          <h1 class="text-xl font-black text-slate-800 leading-tight">Ruang Kendali Guru</h1>
+          <p id="admin-name" class="text-xs font-semibold text-slate-500">Memuat...</p>
+        </div>
+      </div>
+      <button id="btn-logout" class="px-4 py-2 rounded-2xl bg-red-50 text-red-600 font-bold text-sm hover:bg-red-100">
+        🚪 Keluar
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="card-kid p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl">🎒</div>
+        <div>
+          <p class="text-xs font-bold text-slate-400 uppercase">Siswa Aktif</p>
+          <p id="stat-total-siswa" class="text-2xl font-black text-slate-800">0</p>
+        </div>
+      </div>
+      <div class="card-kid p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl">⏳</div>
+        <div>
+          <p class="text-xs font-bold text-slate-400 uppercase">Menunggu Verifikasi</p>
+          <p id="stat-pending-siswa" class="text-2xl font-black text-amber-600">0</p>
+        </div>
+      </div>
+      <div class="card-kid p-5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl">📸</div>
+        <div>
+          <p class="text-xs font-bold text-slate-400 uppercase">Tugas Perlu Dinilai</p>
+          <p id="stat-tugas-menunggu" class="text-2xl font-black text-emerald-600">0</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-2">
+      <button data-admin-tab="tab-akun" class="px-5 py-3 rounded-2xl font-bold text-sm bg-sky-400 text-white shadow-md">✅ Verifikasi & Database Siswa</button>
+      <button data-admin-tab="tab-kurikulum" class="px-5 py-3 rounded-2xl font-bold text-sm bg-white text-slate-600 border border-sky-100">🏝️ Pulau Mapel & Materi</button>
+      <button data-admin-tab="tab-cbt" class="px-5 py-3 rounded-2xl font-bold text-sm bg-white text-slate-600 border border-sky-100">🏆 Bank Soal CBT</button>
+      <button data-admin-tab="tab-nilai" class="px-5 py-3 rounded-2xl font-bold text-sm bg-white text-slate-600 border border-sky-100">📝 Nilai Tugas & Perilaku</button>
+    </div>
+
+    <section data-admin-section="tab-akun" class="space-y-6">
+      <div class="card-kid p-6">
+        <h2 class="text-lg font-extrabold text-slate-800 mb-3">⏳ Antrean Verifikasi Pendaftaran Mandiri</h2>
+        <div id="list-pending-siswa" class="space-y-3"></div>
+      </div>
+
+      <div class="card-kid p-6 overflow-x-auto">
+        <h2 class="text-lg font-extrabold text-slate-800 mb-1">📋 Database Akun Terverifikasi & Kode Pantau Orang Tua</h2>
+        <p class="text-xs text-slate-500 mb-4">Bagikan <b>Kode Pantau</b> kepada masing-masing orang tua untuk login di portal Orang Tua.</p>
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b-2 border-sky-100 text-xs font-extrabold text-slate-500 uppercase">
+              <th class="py-3 px-3">No</th>
+              <th class="py-3 px-3">Nama Siswa</th>
+              <th class="py-3 px-3">Kelas</th>
+              <th class="py-3 px-3">Sandi</th>
+              <th class="py-3 px-3">Kode Pantau Ortu</th>
+              <th class="py-3 px-3 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-verified-siswa"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section data-admin-section="tab-kurikulum" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="space-y-6">
+        <div class="card-kid p-6">
+          <h3 class="text-base font-extrabold text-slate-800 mb-3">➕ Tambah Pulau Mapel</h3>
+          <form id="form-tambah-mapel" class="space-y-3">
+            <input id="mapel-nama" type="text" required placeholder="Nama Mapel (mis: Seni Rupa)" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-100 text-sm" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="mapel-ikon" type="text" placeholder="Emoji (🎨)" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-100 text-sm" />
+              <select id="mapel-kelas" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-100 text-sm bg-white">
+                <option value="Kelas 6">Kelas 6</option>
+                <option value="Kelas Les">Kelas Les</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full py-3 btn-kid btn-sky text-sm">+ Buat Pulau Mapel</button>
+          </form>
+        </div>
+
+        <div class="card-kid p-6">
+          <h3 class="text-base font-extrabold text-slate-800 mb-3">🗺️ Tambah Level ke Peta Belajar</h3>
+          <form id="form-tambah-modul" class="space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-xs font-bold text-slate-600">Urutan Level</label>
+                <input id="modul-urutan" type="number" value="1" min="1" required class="w-full px-3 py-2 rounded-xl border-2 border-sky-100 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-600">Hadiah Bintang</label>
+                <input id="modul-poin" type="number" value="20" min="5" required class="w-full px-3 py-2 rounded-xl border-2 border-sky-100 text-sm" />
+              </div>
+            </div>
+            <input id="modul-judul" type="text" required placeholder="Judul Materi / Misi" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-100 text-sm" />
+            <textarea id="modul-deskripsi" rows="2" placeholder="Petunjuk singkat untuk siswa..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-100 text-sm"></textarea>
+            <select id="modul-tipe" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-100 text-sm bg-white">
+              <option value="video">🎬 Video YouTube</option>
+              <option value="pdf_gambar">📄 Materi PDF / Gambar</option>
+              <option value="lkpd">📝 LKPD Cetak & Upload Karya</option>
+              <option value="game">🎮 Game Interaktif (Link/Embed)</option>
+              <option value="kuis_cbt">🏆 Kuis / Sumatif CBT</option>
+            </select>
+            <input id="modul-url" type="text" placeholder="Tempel Link YouTube / Game / PDF (opsional jika upload)" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-100 text-sm" />
+            <div>
+              <label class="text-xs font-bold text-slate-600">Atau Unggah File Gambar LKPD / PDF:</label>
+              <input id="modul-file" type="file" accept="image/*,.pdf" class="w-full text-xs mt-1" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-xs font-bold text-slate-600">Durasi Kuis (Menit)</label>
+                <input id="modul-durasi" type="number" value="20" class="w-full px-3 py-2 rounded-xl border-2 border-sky-100 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-600">Tenggat (Opsional)</label>
+                <input id="modul-tenggat" type="date" class="w-full px-3 py-2 rounded-xl border-2 border-sky-100 text-sm" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3 btn-kid btn-orange text-sm">+ Simpan Level Materi</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 card-kid p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-lg font-extrabold text-slate-800">Daftar Level Petualangan</h3>
+          <select id="filter-mapel-modul" class="px-4 py-2 rounded-xl border-2 border-sky-200 font-bold text-sm bg-sky-50"></select>
+        </div>
+        <div id="list-modul-level" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <section data-admin-section="tab-cbt" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="card-kid p-6">
+        <h3 class="text-base font-extrabold text-slate-800 mb-3">✍️ Tambah Soal Kuis CBT</h3>
+        <form id="form-tambah-soal" class="space-y-3">
+          <div>
+            <label class="text-xs font-bold text-slate-600">Pilih Modul Kuis CBT</label>
+            <select id="select-modul-cbt" class="w-full px-3 py-2.5 rounded-xl border-2 border-sky-100 text-sm bg-white mt-1"></select>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Tipe Soal</label>
+            <select id="soal-tipe" class="w-full px-3 py-2.5 rounded-xl border-2 border-sky-100 text-sm bg-white mt-1">
+              <option value="pg">Pilihan Ganda (A, B, C, D)</option>
+              <option value="isian">Isian Singkat (Otomatis)</option>
+            </select>
+          </div>
+          <textarea id="soal-pertanyaan" rows="3" required placeholder="Tulis pertanyaan soal di sini..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-100 text-sm"></textarea>
+
+          <div id="box-opsi-pg" class="space-y-2">
+            <input id="soal-a" type="text" placeholder="Opsi A" class="w-full px-3 py-2 rounded-xl border border-sky-100 text-sm" />
+            <input id="soal-b" type="text" placeholder="Opsi B" class="w-full px-3 py-2 rounded-xl border border-sky-100 text-sm" />
+            <input id="soal-c" type="text" placeholder="Opsi C" class="w-full px-3 py-2 rounded-xl border border-sky-100 text-sm" />
+            <input id="soal-d" type="text" placeholder="Opsi D" class="w-full px-3 py-2 rounded-xl border border-sky-100 text-sm" />
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-slate-600">Kunci Jawaban (PG: A/B/C/D | Isian: pisah koma jika &gt;1)</label>
+            <input id="soal-kunci" type="text" required placeholder="Contoh PG: A | Contoh Isian: fotosintesis, proses fotosintesis" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 text-sm mt-1" />
+          </div>
+          <input id="soal-pembahasan" type="text" placeholder="Pembahasan singkat setelah ujian (opsional)" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-100 text-sm" />
+          <button type="submit" class="w-full py-3 btn-kid btn-mint text-sm">+ Tambahkan ke Bank Soal</button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-2 card-kid p-6">
+        <h3 class="text-lg font-extrabold text-slate-800 mb-3">📚 Daftar Soal Tersimpan</h3>
+        <div id="list-soal-cbt" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <section data-admin-section="tab-nilai" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="card-kid p-6">
+        <h3 class="text-base font-extrabold text-slate-800 mb-3">🌟 Kirim Catatan Perilaku ke Orang Tua</h3>
+        <form id="form-catatan-perilaku" class="space-y-3">
+          <div>
+            <label class="text-xs font-bold text-slate-600">Pilih Siswa</label>
+            <select id="perilaku-id-siswa" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-100 text-sm bg-white mt-1"></select>
+          </div>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Kategori Sikap</label>
+            <select id="perilaku-kategori" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-100 text-sm bg-white mt-1">
+              <option value="positif">👍 Apresiasi / Sikap Positif</option>
+              <option value="perlu_perhatian">💡 Perlu Perhatian / Pendampingan</option>
+            </select>
+          </div>
+          <textarea id="perilaku-isi" rows="3" required placeholder="Contoh: Sangat aktif membantu teman saat diskusi kelompok IPAS hari ini." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-100 text-sm"></textarea>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Bonus / Pengurangan Bintang (Opsional)</label>
+            <input id="perilaku-poin" type="number" value="10" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-sky-100 text-sm mt-1" />
+          </div>
+          <button type="submit" class="w-full py-3 btn-kid btn-sky text-sm">📨 Kirim Catatan & Poin</button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-2 card-kid p-6">
+        <h3 class="text-lg font-extrabold text-slate-800 mb-3">📸 Pemeriksaan Tugas & Riwayat Nilai</h3>
+        <div id="list-penilaian-tugas" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/ui/adminUI.js"></script>
+</body>
+</html>
