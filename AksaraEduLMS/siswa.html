@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AksaraEduLMS — Portal Pembelajaran Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body class="min-h-screen bg-slate-50 flex flex-col justify-between">
+
+  <!-- Header Minimalis -->
+  <header class="w-full bg-white border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-blue-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          A
+        </div>
+        <div>
+          <span class="font-extrabold text-slate-900 text-base tracking-tight">AksaraEduLMS</span>
+          <span class="hidden sm:inline-block text-xs text-slate-400 font-medium ml-2">| Portal Belajar & Pantauan Akademik</span>
+        </div>
+      </div>
+      <span class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100">
+        Tahun Ajaran 2026/2027
+      </span>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="max-w-5xl w-full mx-auto px-4 py-8 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    
+    <!-- Kolom Kiri: Info & Highlight Platform -->
+    <div class="lg:col-span-5 space-y-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">
+        <span>✨</span> Platform Pembelajaran Terpadu
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight tracking-tight">
+        Belajar Lebih Terarah, Progres Terpantau Nyata.
+      </h1>
+      <p class="text-slate-600 text-sm leading-relaxed">
+        Satu portal terintegrasi bagi <b>Siswa</b> untuk mengakses materi & ujian CBT, bagi <b>Guru</b> mengelola kurikulum, serta bagi <b>Orang Tua</b> memantau grafik perkembangan belajar ananda.
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <div class="saas-card p-4">
+          <p class="text-xs font-bold text-slate-400 uppercase">Peta Belajar</p>
+          <p class="text-sm font-bold text-slate-800 mt-1">Level Interaktif & CBT</p>
+        </div>
+        <div class="saas-card p-4">
+          <p class="text-xs font-bold text-slate-400 uppercase">Laporan Ortu</p>
+          <p class="text-sm font-bold text-slate-800 mt-1">Grafik & Jurnal Sikap</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kolom Kanan: Kartu Autentikasi -->
+    <div class="lg:col-span-7">
+      <div class="saas-card p-6 sm:p-8">
+        <!-- Tab Pemilih Peran -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 bg-slate-100 rounded-2xl mb-6">
+          <button type="button" data-tab-target="masuk-siswa" class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-sky-400 text-white shadow-md transition">
+            🎒 Siswa
+          </button>
+          <button type="button" data-tab-target="daftar-siswa" class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-sky-50 text-slate-600 transition">
+            ✨ Daftar Baru
+          </button>
+          <button type="button" data-tab-target="masuk-ortu" class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-sky-50 text-slate-600 transition">
+            👨‍👩‍👧 Orang Tua
+          </button>
+          <button type="button" data-tab-target="masuk-admin" class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-sky-50 text-slate-600 transition">
+            👩‍🏫 Guru
+          </button>
+        </div>
+
+        <!-- Kotak Notifikasi -->
+        <div id="auth-alert" class="hidden mb-5 p-4 rounded-xl border text-sm font-medium"></div>
+
+        <!-- PANEL 1: MASUK SISWA -->
+        <form id="form-login-siswa" data-tab-panel="masuk-siswa" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Nama Lengkap Siswa</label>
+            <input id="login-siswa-nama" type="text" required placeholder="Contoh: Budi Santoso"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none text-sm font-medium" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Kelas</label>
+              <select id="login-siswa-kelas" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:outline-none text-sm font-medium bg-white">
+                <option value="Kelas 6">Kelas 6</option>
+                <option value="Kelas Les">Kelas Les</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Sandi / PIN</label>
+              <input id="login-siswa-sandi" type="password" required placeholder="••••••"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 focus:outline-none text-sm font-medium" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3.5 btn-saas btn-primary text-sm mt-2">
+            🚀 Masuk ke Ruang Belajar
+          </button>
+        </form>
+
+        <!-- PANEL 2: DAFTAR MANDIRI SISWA -->
+        <form id="form-daftar-siswa" data-tab-panel="daftar-siswa" class="hidden space-y-4">
+          <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-100 text-blue-800 text-xs leading-relaxed">
+            Isi nama lengkap dan buat PIN/sandi pribadi. Setelah mendaftar, minta <b>Guru</b> menyetujui akunmu di menu Verifikasi Akun.
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Nama Lengkap Sesuai Absen</label>
+            <input id="daftar-siswa-nama" type="text" required placeholder="Tulis nama lengkapmu"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:outline-none text-sm font-medium" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Pilih Kelas</label>
+              <select id="daftar-siswa-kelas" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:outline-none text-sm font-medium bg-white">
+                <option value="Kelas 6">Kelas 6</option>
+                <option value="Kelas Les">Kelas Les</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Buat Sandi / PIN (Min. 4)</label>
+              <input id="daftar-siswa-sandi" type="text" required placeholder="Contoh: 1234"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:outline-none text-sm font-medium" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3.5 btn-saas btn-emerald text-sm mt-2">
+            ✨ Daftarkan Akun Baru
+          </button>
+        </form>
+
+        <!-- PANEL 3: MASUK ORANG TUA -->
+        <form id="form-login-ortu" data-tab-panel="masuk-ortu" class="hidden space-y-4">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs leading-relaxed">
+            Gunakan <b>Nama Lengkap Putra/Putri Anda</b> beserta <b>Kode Pantau Orang Tua</b> yang diterbitkan oleh Guru.
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Nama Lengkap Siswa</label>
+            <input id="login-ortu-nama" type="text" required placeholder="Contoh: Budi Santoso"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:outline-none text-sm font-medium" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Kode Pantau Orang Tua</label>
+            <input id="login-ortu-kode" type="text" required placeholder="Contoh: AKS-4829"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:outline-none text-sm font-mono uppercase" />
+          </div>
+          <button type="submit" class="w-full py-3.5 btn-saas btn-primary text-sm mt-2">
+            📊 Buka Laporan Perkembangan
+          </button>
+        </form>
+
+        <!-- PANEL 4: MASUK GURU / ADMIN -->
+        <form id="form-login-admin" data-tab-panel="masuk-admin" class="hidden space-y-4">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs leading-relaxed">
+            Akses khusus <b>Admin / Guru</b> untuk mengelola materi, kuis CBT, penilaian tugas, dan verifikasi akun.
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">Sandi Akses Guru</label>
+            <input id="login-admin-pin" type="password" required placeholder="Masukkan sandi admin"
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-600 focus:outline-none text-sm font-medium" />
+          </div>
+          <button type="submit" class="w-full py-3.5 btn-saas bg-slate-900 hover:bg-slate-800 text-white text-sm mt-2">
+            🔐 Masuk Dashboard Guru
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200/80 bg-white py-4 text-center text-xs text-slate-400">
+    &copy; 2026 AksaraEduLMS &bull; Modern Learning Management System
+  </footer>
+
+  <script type="module" src="js/ui/authUI.js"></script>
+</body>
+</html>
