@@ -11,6 +11,6 @@ export const APP_CONFIG = {
   namaAplikasi: 'AksaraEduLMS',
   namaSekolah: 'SDN Bojongkacor 2',
   namaGuru: 'Yoga Hari Setia, S.Pd',
-  nomorWaGuru: '6281234567890', // Ganti dengan nomor WA Anda (format 628xxx tanpa + atau spasi)
+  nomorWaGuru: '6289654142501', // Ganti dengan nomor WA Anda (format 628xxx tanpa + atau spasi)
   pinAdminDefault: 'admin1234'    // Sandi masuk khusus dashboard Guru/Admin
 };
