@@ -2,8 +2,8 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 // Tempelkan Project URL dan Publishable/Anon Key dari Supabase Anda di sini:
-const SUPABASE_URL = 'TEMPEL_PROJECT_URL_DISINI';
-const SUPABASE_ANON_KEY = 'TEMPEL_PUBLISHABLE_ATAU_ANON_KEY_DISINI';
+const SUPABASE_URL = 'https://ppcadupdaosjaywlscub.supabase.co/rest/v1/';
+const SUPABASE_ANON_KEY = 'sb_publishable_aQcjQDqkWBIyRwlHwry0lw_JD7aX7t_';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
